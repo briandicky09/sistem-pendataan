@@ -5,7 +5,6 @@
 [![HTML5](https://img.shields.io/badge/HTML5-Multi--Page-E34F26?style=for-the-badge&logo=html5&logoColor=white)](https://developer.mozilla.org/docs/Web/HTML)
 [![Bootstrap](https://img.shields.io/badge/Bootstrap-5-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)](https://getbootstrap.com)
 [![JavaScript](https://img.shields.io/badge/JavaScript-Vanilla-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/docs/Web/JavaScript)
-[![License](https://img.shields.io/badge/License-MIT-2563EB?style=for-the-badge)](LICENSE)
 
 <p>
   <a href="#fitur-utama">Fitur Utama</a> •
@@ -66,14 +65,13 @@ flowchart LR
 | :--- | :--- |
 | **Struktur &amp; Styling** | HTML5 • Bootstrap 5 • Custom CSS (`shell.css`, `style.css`, `topbar-extra.css`) |
 | **Interaktivitas** | Vanilla JavaScript (`shell.js`, `topbar.js`, `script.js`, `data-mahasiswa.js`) |
-| **Lisensi** | MIT License ([LICENSE](LICENSE)) |
 
 <details>
 <summary><b>Struktur Direktori Proyek</b></summary>
 
 ```text
 sistem-pendataan/
-├── index.html                   # Dashboard statistik kampus
+└── index.html                   # Dashboard statistik kampus
 ├── input-dosen.html             # Form tambah data dosen
 ├── input-mahasiswa.html         # Form tambah data mahasiswa
 ├── data-dosen.html              # Tabel daftar dosen
@@ -84,7 +82,6 @@ sistem-pendataan/
 │   ├── css/                     # shell.css, style.css, topbar-extra.css
 │   ├── js/                      # shell.js, topbar.js, script.js, data-mahasiswa.js
 │   └── img/                     # profil.jpeg
-└── LICENSE                      # MIT License
 ```
 
 </details>
