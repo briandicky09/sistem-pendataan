@@ -20,6 +20,11 @@ const perPage = 5;
 let page = 1;
 let filtered = [...MHS];
 
+function escapeHtml(value){
+  return String(value ?? '').replace(/[&<>"']/g, c => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  })[c]);
+}
 function colorFor(p){
   if(p>=80) return 'bg-success';
   if(p>=60) return 'bg-primary';
@@ -33,13 +38,13 @@ function render(){
   tbody.innerHTML = rows.map((m,i)=>`
     <tr>
       <td>${start+i+1}.</td>
-      <td><strong>${m.nama}</strong><div class="text-muted small">${m.prodi}</div></td>
-      <td><code>${m.nim}</code></td>
-      <td>${m.prodi}</td>
+      <td><strong>${escapeHtml(m.nama)}</strong><div class="text-muted small">${escapeHtml(m.prodi)}</div></td>
+      <td><code>${escapeHtml(m.nim)}</code></td>
+      <td>${escapeHtml(m.prodi)}</td>
       <td>
         <div class="progress-wrap">
-          <div class="progress"><div class="progress-bar ${colorFor(m.progress)}" style="width:${m.progress}%"></div></div>
-          <span class="pill ${colorFor(m.progress)}">${m.progress}%</span>
+          <div class="progress"><div class="progress-bar ${colorFor(m.progress)}" style="width:${Number(m.progress) || 0}%"></div></div>
+          <span class="pill ${colorFor(m.progress)}">${Number(m.progress) || 0}%</span>
         </div>
       </td>
       <td class="text-end">
@@ -65,7 +70,7 @@ document.addEventListener('click', e=>{
   const a = e.target.closest('#pagination a');
   if(a){
     e.preventDefault();
-    const p = parseInt(a.dataset.p);
+    const p = parseInt(a.dataset.p, 10);
     const total = Math.ceil(filtered.length/perPage);
     if(p>=1 && p<=total){ page=p; render(); }
   }
